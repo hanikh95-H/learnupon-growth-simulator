@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>LearnUpon Growth Simulator</title>
-<meta name="claude:search" content="A mobile-friendly growth simulator for LearnUpon's path from US$50m towards US$100m ARR by 2030. Change starting ARR, net revenue retention, average deal, new customers a year, target and year, and the KPIs, revenue chart, customer, growth-source, target-gap and sensitivity views update instantly. Dark navy design with cyan and amber accents, like a Power BI what-if dashboard.">
+<title>LearnUpon Growth Engine</title>
+<meta name="description" content="From $50m to $100m ARR by 2030: a scene-by-scene growth story with a live, mobile-friendly simulator.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -63,14 +63,179 @@ input[type=range]{width:100%;margin:10px 0 0;accent-color:var(--c);height:28px}
 footer{color:var(--muted);font-size:13px;margin-top:18px;line-height:1.5}
 footer p{margin:0 0 6px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+html,body{height:100%}
+body{overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-height:0;
+ background:radial-gradient(60% 50% at 70% 35%,rgba(45,212,239,.10),transparent 70%),radial-gradient(120% 70% at 85% -10%,#123a6b 0,transparent 60%),linear-gradient(180deg,#0A1434,#060B1F 65%);background-color:#060B1F}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.55;
+ background-image:radial-gradient(1px 1px at 12% 22%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 78% 12%,#cfe 50%,transparent 51%),radial-gradient(1.5px 1.5px at 64% 70%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 30% 82%,#9cf 50%,transparent 51%),radial-gradient(1px 1px at 90% 55%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 45% 40%,#bdf 50%,transparent 51%),radial-gradient(1.5px 1.5px at 22% 60%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 85% 88%,#fff 50%,transparent 51%)}
+.top{padding:calc(12px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 8px max(16px,env(safe-area-inset-left));position:relative;z-index:3}
+.brand b{display:block;font-weight:800;letter-spacing:.14em;font-size:15px}
+.brand span{display:block;font-size:12px;letter-spacing:.12em;color:var(--muted)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pills button{border:1px solid var(--line);background:rgba(16,28,68,.7);border-radius:999px;min-height:40px;padding:0 16px;font-weight:700;font-size:14px;cursor:pointer}
+.pills button[aria-pressed=true]{background:var(--cyan);color:#06122e;border-color:var(--cyan)}
+.track{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;min-height:0;position:relative;z-index:2}
+.track::-webkit-scrollbar{display:none}
+.scene{flex:0 0 100%;width:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;overscroll-behavior:contain;padding:10px max(16px,env(safe-area-inset-right)) 24px max(16px,env(safe-area-inset-left))}
+.story{max-width:1240px;margin:0 auto;display:grid;gap:24px;align-items:center;min-height:100%}
+@media(min-width:900px){.story{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}}
+.kick{display:flex;align-items:center;gap:12px;font-size:13px;letter-spacing:.18em;color:var(--cyan);font-weight:700}
+.kick i{width:48px;height:1px;background:var(--cyan);opacity:.6}
+.big{font-size:clamp(34px,min(8.4vw,7.4vh),84px);line-height:1.02;margin:10px 0 14px;font-weight:800;letter-spacing:-.03em}
+.big em{display:block;font-style:normal;color:#4AA8FF}
+.lead{font-size:clamp(16px,min(2.2vw,2.6vh),20px);color:var(--soft);max-width:34em;margin:0 0 18px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 22px}
+.stat strong{display:block;font-size:clamp(28px,min(6vw,5.6vh),54px);line-height:1;font-weight:800;letter-spacing:-.02em}
+.stat span{display:block;color:var(--soft);font-size:14px;margin:6px 0}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:11px;letter-spacing:.12em;font-weight:800;border:1px solid #2a4a8a;border-radius:999px;padding:3px 10px;color:#7fb6ff}
+.tag::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.tag.m{color:var(--amber);border-color:#6b5220}
+.art{width:100%;max-width:620px;justify-self:center}
+.art svg{width:100%;height:auto;max-height:58vh;display:block;overflow:visible}
+.glow{filter:drop-shadow(0 0 10px rgba(45,212,239,.55))}
+.phases{display:grid;gap:12px}
+@media(min-width:700px){.phases{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ph{border:1px solid var(--c);border-radius:18px;padding:14px;background:rgba(16,28,68,.75);box-shadow:0 0 24px -8px var(--c)}
+.ph b{color:var(--c);font-size:22px;letter-spacing:.06em}.ph small{color:var(--soft);margin-left:8px}
+.ph ul{margin:8px 0 0;padding-left:18px;color:var(--soft);font-size:15px}.ph li{margin:4px 0}
+.gates{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:14px;font-weight:700;color:var(--soft)}
+.gates span{border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:rgba(12,22,56,.8)}
+.lever{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:6px 12px;align-items:center;font-size:15px}
+.lever .b{height:34px;border-radius:8px;position:relative;background:var(--c);box-shadow:0 0 18px -6px var(--c);display:flex;align-items:center;justify-content:flex-end;padding-right:10px;font-weight:800;color:#06122e;white-space:nowrap}
+.lever .lane{position:relative}
+.lever .lane::after{content:"";position:absolute;top:-4px;bottom:-4px;left:var(--t);border-left:2px dashed #C5CDE8}
+.tgt{font-size:13px;color:var(--muted);margin-top:8px}
+.simhead{max-width:1240px;margin:0 auto}
+.simhead .big{font-size:clamp(34px,6vw,60px)}
+.qrbox{display:grid;gap:22px;align-items:center;justify-items:center;text-align:center;max-width:900px;margin:0 auto;min-height:100%}
+@media(min-width:800px){.qrbox{grid-template-columns:auto minmax(0,1fr);text-align:left;justify-items:start}}
+.qrframe{background:#fff;border-radius:24px;padding:14px;box-shadow:0 0 0 2px var(--cyan),0 0 50px -6px rgba(45,212,239,.7)}
+.qrsvg{width:min(64vw,300px);height:auto;display:block}
+.launch{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:0 26px;border-radius:999px;background:linear-gradient(90deg,#1565c0,var(--cyan));color:#fff;font-weight:800;letter-spacing:.08em;text-decoration:none;box-shadow:0 0 30px -4px rgba(45,212,239,.7);border:2px solid #bff3ff}
+.url{display:block;margin-top:12px;color:var(--cyan);font-size:16px;word-break:break-all}
+.nav{display:flex;align-items:center;gap:12px;padding:10px max(16px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));background:linear-gradient(0deg,#060B1F 55%,transparent);position:relative;z-index:3}
+.nav>button{width:52px;height:52px;border-radius:50%;border:1px solid #2a6a8a;background:rgba(10,24,60,.8);font-size:22px;cursor:pointer;flex:none}
+.nav>button:disabled{opacity:.3}
+.dots{flex:1;display:flex;align-items:center;justify-content:space-between;position:relative;max-width:900px;margin:0 auto}
+.dots::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:#22325e}
+.dots::after{content:"";position:absolute;left:0;top:50%;height:2px;width:var(--p,0%);background:var(--cyan);box-shadow:0 0 10px var(--cyan);transition:width .4s}
+.dots button{position:relative;z-index:1;width:28px;height:44px;border:0;background:none;cursor:pointer;padding:0}
+.dots button::before{content:"";display:block;margin:auto;width:14px;height:14px;border-radius:50%;border:2px solid #4b5f8f;background:#060B1F}
+.dots button[aria-current=true]::before{width:20px;height:20px;background:var(--cyan);border-color:#bff3ff;box-shadow:0 0 14px var(--cyan)}
+.dots button.done::before{background:#1c7f95;border-color:#1c7f95}
+.notes{position:fixed;right:16px;bottom:86px;z-index:9;width:min(420px,calc(100vw - 32px));background:#0b1640;border:1px solid var(--cyan);border-radius:16px;padding:14px 16px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.notes[hidden]{display:none}
+.notes h3{margin:0 0 6px;font-size:13px;letter-spacing:.14em;color:var(--cyan)}
+.notes p{margin:0 0 10px;color:var(--soft)}
+.notes button{border:1px solid var(--line);background:none;border-radius:10px;min-height:40px;padding:0 14px;font-weight:700;cursor:pointer}
+.src{font-size:12px;color:var(--muted);margin-top:14px}
+@media(prefers-reduced-motion:reduce){.dots::after{transition:none}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header>
-  <h1><b>LearnUpon</b> Growth Simulator</h1>
-  <p>Change the assumptions and see where revenue could be by 2030.</p>
-</header>
+<div class="top">
+ <div class="brand"><b>LEARNUPON GROWTH ENGINE</b><span>FROM $50M TO $100M ARR · A STRATEGY CASE</span></div>
+ <div class="pills"><button id="auto" aria-pressed="false">Auto demo</button><button id="notesBtn" aria-pressed="false">Notes</button><button id="fs" aria-pressed="false">Full screen</button></div>
+</div>
+<div class="track" id="track">
+<section class="scene" id="scene-1" aria-label="Scene 1 of 7: Introduction" data-note="Open on the ambition: $50m to $100m by 2030. Read the four numbers. The line is the report baseline projection: $104.5m in 2030, just above target.">
+<div class="story"><div>
+ <div class="kick">01 <i></i> THE AMBITION</div>
+ <h1 class="big">From $50m to $100m.<em>By 2030.</em></h1>
+ <p class="lead">LearnUpon sets out to double annual recurring revenue in four years. This is what that takes, and how to test it yourself.</p>
+ <div class="stats">
+  <div class="stat"><strong>$50m</strong><span>ARR in 2026</span><b class="tag">REPORTED</b></div>
+  <div class="stat"><strong>$100m</strong><span>ARR target for 2030</span><b class="tag">REPORTED</b></div>
+  <div class="stat"><strong>18.9%</strong><span>growth needed every year</span><b class="tag m">MODEL</b></div>
+  <div class="stat"><strong>4</strong><span>years: 2026 to 2030</span><b class="tag">REPORTED</b></div>
+ </div></div>
+ <div class="art"><svg viewBox="0 0 600 420" aria-label="Projected ARR rising from $50m in 2026 to $104.5m in 2030, above the $100m target">
+  <defs><linearGradient id="a1" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2DD4EF" stop-opacity=".35"/><stop offset="1" stop-color="#2DD4EF" stop-opacity="0"/></linearGradient></defs>
+  <line x1="40" x2="580" y1="104" y2="104" stroke="#C5CDE8" stroke-dasharray="3 6" stroke-width="2"/>
+  <text x="44" y="94" fill="#C5CDE8" font-size="16" font-weight="700">$100m target</text>
+  <polygon points="60,250 190,210 320,166 450,118 570,64 570,380 60,380" fill="url(#a1)"/>
+  <polyline class="glow" points="60,250 190,210 320,166 450,118 570,64" fill="none" stroke="#2DD4EF" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="60,250 190,218 320,182 450,140 570,104" fill="none" stroke="#8B97FF" stroke-width="3" stroke-dasharray="8 7"/>
+  <g fill="#2DD4EF"><circle cx="190" cy="210" r="7"/><circle cx="320" cy="166" r="7"/><circle cx="450" cy="118" r="7"/></g>
+  <circle cx="60" cy="250" r="9" fill="#fff"/><circle cx="570" cy="64" r="11" fill="#FFB547" class="glow"/>
+  <text x="60" y="284" fill="#fff" font-size="22" font-weight="800" text-anchor="middle">$50m</text>
+  <text x="560" y="40" fill="#FFB547" font-size="24" font-weight="800" text-anchor="end">$104.5m</text>
+  <g fill="#D4DCF2" font-size="17" font-weight="700" text-anchor="middle"><text x="60" y="408">2026</text><text x="190" y="408">2027</text><text x="320" y="408">2028</text><text x="450" y="408">2029</text><text x="570" y="408">2030</text></g>
+  <g font-size="14" fill="#D4DCF2"><circle cx="70" cy="330" r="5" fill="#2DD4EF"/><text x="82" y="335">Projected ARR</text><line x1="210" x2="236" y1="330" y2="330" stroke="#8B97FF" stroke-width="3" stroke-dasharray="6 5"/><text x="244" y="335">Required path</text></g>
+ </svg></div></div></section>
+<section class="scene" id="scene-2" aria-label="Scene 2 of 7: Today's customers" data-note="Today's customers grow to $73.2m at 110% NRR. $26.8m, 54% of the increase, has to come from new logos.">
+<div class="story"><div>
+ <div class="kick">02 <i></i> TODAY'S CUSTOMERS</div>
+ <h1 class="big">The base carries most.<em>Not all of it.</em></h1>
+ <p class="lead">With net revenue retention of 110%, today's customers grow to about $73m by 2030. The rest of the target has to come from new customers.</p>
+ <div class="stats">
+  <div class="stat"><strong>110%</strong><span>net revenue retention</span><b class="tag">REPORTED</b></div>
+  <div class="stat"><strong>$73.2m</strong><span>from the 2026 base in 2030</span><b class="tag m">MODEL</b></div>
+  <div class="stat"><strong>$26.8m</strong><span>gap new customers must fill</span><b class="tag m">MODEL</b></div>
+  <div class="stat"><strong>54%</strong><span>of the $50m increase</span><b class="tag m">MODEL</b></div>
+ </div></div>
+ <div class="art"><svg viewBox="0 0 600 420" aria-label="2026: $50m. 2030: $73.2m from existing customers plus $26.8m needed from new customers">
+  <line x1="40" x2="580" y1="60" y2="60" stroke="#C5CDE8" stroke-dasharray="3 6" stroke-width="2"/><text x="580" y="48" fill="#C5CDE8" font-size="16" font-weight="700" text-anchor="end">$100m target</text>
+  <rect x="90" y="220" width="150" height="160" rx="10" fill="#5A6A99"/>
+  <text x="165" y="308" fill="#fff" font-size="26" font-weight="800" text-anchor="middle">$50m</text>
+  <rect x="340" y="220" width="150" height="160" rx="10" fill="#5A6A99"/>
+  <rect x="340" y="146" width="150" height="74" fill="#2DD4EF" class="glow"/>
+  <rect x="340" y="60" width="150" height="86" rx="10" fill="none" stroke="#FFB547" stroke-width="3" stroke-dasharray="9 7"/>
+  <text x="415" y="300" fill="#fff" font-size="20" font-weight="800" text-anchor="middle">$50m</text>
+  <text x="415" y="190" fill="#06122e" font-size="20" font-weight="800" text-anchor="middle">+$23.2m</text>
+  <text x="415" y="110" fill="#FFB547" font-size="20" font-weight="800" text-anchor="middle">$26.8m?</text>
+  <g fill="#D4DCF2" font-size="18" font-weight="700" text-anchor="middle"><text x="165" y="410">2026</text><text x="415" y="410">2030</text></g>
+  <g font-size="14" fill="#D4DCF2"><rect x="40" y="110" width="12" height="12" rx="3" fill="#5A6A99"/><text x="58" y="121">2026 base</text><rect x="40" y="134" width="12" height="12" rx="3" fill="#2DD4EF"/><text x="58" y="145">expansion at 110%</text><rect x="40" y="158" width="12" height="12" rx="3" fill="none" stroke="#FFB547" stroke-width="2"/><text x="58" y="169">new customers</text></g>
+ </svg></div></div></section>
+<section class="scene" id="scene-3" aria-label="Scene 3 of 7: New customers" data-note="Two ways to count. The report keeps new customers flat after year one (223 a year). The simulator lets them expand at NRR (192). Plan is 225 either way.">
+<div class="story"><div>
+ <div class="kick">03 <i></i> NEW CUSTOMERS</div>
+ <h1 class="big">About 223 a year.<em>Or 192.</em></h1>
+ <p class="lead">At a $30,000 average deal, the report needs about 223 new customers a year. If new customers also grow at 110% after their first year, about 192 are enough. The plan is 225.</p>
+ <div class="stats">
+  <div class="stat"><strong>$30k</strong><span>average deal per new customer</span><b class="tag">REPORTED</b></div>
+  <div class="stat"><strong>225</strong><span>new customers planned a year</span><b class="tag">REPORTED</b></div>
+  <div class="stat"><strong>≈ 223</strong><span>needed: report method</span><b class="tag">APPENDIX B</b></div>
+  <div class="stat"><strong>≈ 192</strong><span>needed: simulator</span><b class="tag m">MODEL</b></div>
+ </div></div>
+ <div class="art"><svg viewBox="0 0 600 420" aria-label="225 dots, one for each new customer planned a year" id="dotsArt"></svg></div></div></section>
+<section class="scene" id="scene-4" aria-label="Scene 4 of 7: The levers" data-note="Retention is the biggest lever: 105% gives $89.9m, 112% gives $110.9m. Bigger deals ($40k) give $115.0m; 400 customers a year gives $128.9m.">
+<div class="story"><div>
+ <div class="kick">04 <i></i> THE LEVERS</div>
+ <h1 class="big">Retention moves most.<em>Five points, $15m.</em></h1>
+ <p class="lead">Change one assumption at a time and 2030 ARR moves. A drop in retention from 110% to 105% costs about $15m and misses the target.</p>
+ <div class="lever" id="levers"></div>
+ <p class="tgt">Dashed line: $100m target. Projected 2030 ARR, simulator method, all other inputs at the report assumptions.</p>
+ <b class="tag m">MODEL</b>
+ </div>
+ <div class="art"><svg viewBox="0 0 600 420" aria-label="A dial: retention is the largest lever">
+  <circle cx="300" cy="230" r="150" fill="none" stroke="#22325e" stroke-width="26"/>
+  <path d="M150 230 A150 150 0 0 1 420 140" fill="none" stroke="#2DD4EF" stroke-width="26" stroke-linecap="round" class="glow"/>
+  <path d="M420 140 A150 150 0 0 1 450 230" fill="none" stroke="#FFB547" stroke-width="26" stroke-linecap="round"/>
+  <text x="300" y="215" fill="#fff" font-size="58" font-weight="800" text-anchor="middle">110%</text>
+  <text x="300" y="255" fill="#D4DCF2" font-size="20" font-weight="700" text-anchor="middle">net revenue retention</text>
+  <text x="300" y="300" fill="#FF6B6B" font-size="18" font-weight="800" text-anchor="middle">105% → $89.9m</text>
+  <text x="300" y="326" fill="#34D399" font-size="18" font-weight="800" text-anchor="middle">112% → $110.9m</text>
+ </svg></div></div></section>
+<section class="scene" id="scene-5" aria-label="Scene 5 of 7: The plan" data-note="Three phases, three gates. Nothing scales without evidence at the gate. Then hand over to the live model.">
+<div style="max-width:1240px;margin:0 auto">
+ <div class="kick">05 <i></i> FROM NUMBERS TO DECISIONS</div>
+ <h1 class="big">Twelve months.<em>Three gates.</em></h1>
+ <p class="lead">Reallocate existing resources first, then scale only what the evidence supports.</p>
+ <div class="phases">
+  <div class="ph" style="--c:#2DD4EF"><b>ALIGN</b><small>Months 0–3</small><ul><li>Separate acquisition and expansion targets (R1)</li><li>Segment accounts: Strategic Partners, Growth, Supported (R2)</li><li>Agree baselines: NRR, GRR, onboarding time, conversion</li></ul></div>
+  <div class="ph" style="--c:#FFB547"><b>PILOT</b><small>Months 3–6</small><ul><li>Expansion-manager pilot drawn from current AEs (R5)</li><li>Buying-group, value-based selling (R3); gated for prospects such as CitySwift (R4)</li><li>Shadow-run incentives (R6); AI-supported coaching pilot (R7)</li></ul></div>
+  <div class="ph" style="--c:#8B97FF"><b>SCALE</b><small>Months 6–12</small><ul><li>Scale, refine or stop each change on its evidence</li><li>Embed handoff rules and the full KPI system</li><li>Feed results back into the growth model (R8)</li></ul></div>
+ </div>
+ <div class="gates"><span style="color:#2DD4EF">Gate 1 · Month 3</span>→<span style="color:#FFB547">Gate 2 · Month 6</span>→<span style="color:#8B97FF">Gate 3 · Month 12</span><span>At each gate: scale, refine or stop, on evidence</span></div>
+ <p class="src">Source: recommendations R1–R8 and KPI dictionary (Appendix C) of the submitted report.</p>
+</div></section>
+<section class="scene" id="scene-6" aria-label="Scene 6 of 7: Live model" data-note="Let the audience drive: change NRR, deal size or new customers. Reset returns to the report assumptions.">
+<div class="simhead"><div class="kick">06 <i></i> THE LIVE MODEL</div>
+<h1 class="big">Now try it yourself.<em>Change any assumption.</em></h1></div>
+<div class="wrap" style="padding-left:0;padding-right:0">
+
 <div class="bar" aria-live="polite">
   <div id="barTxt">ARR <strong>–</strong></div>
   <div class="seg" role="group" aria-label="Revenue method">
@@ -99,7 +264,19 @@ footer p{margin:0 0 6px}
   <p><b>Simulator</b>: ARR(t) = ARR(t−1) × NRR + new customers × average deal, so new customers also grow at NRR. <b>Report method</b>: Appendix B exactly; new customers stay at first-year value.</p>
   <p>Independent student analysis prepared for the LearnUpon team; not an official LearnUpon product. Same calculations as the validated Power BI simulator.</p>
 </footer>
+</div></section>
+<section class="scene" id="scene-7" aria-label="Scene 7 of 7: Take it with you" data-note="Leave the QR on screen during questions. The link opens straight to the live model.">
+<div class="qrbox"><div class="qrframe"><svg class="qrsvg" role="img" aria-label="QR code for the website" width="270" height="270" class="segno"><g transform="scale(6)"><path fill="#fff" d="M0 0h45v45h-45z"/><path class="qrline" stroke="#060b1f" d="M2 2.5h7m4 0h4m1 0h2m1 0h1m2 0h3m4 0h2m1 0h1m1 0h7m-41 1h1m5 0h1m1 0h2m1 0h4m1 0h2m1 0h1m5 0h2m1 0h1m1 0h1m3 0h1m5 0h1m-41 1h1m1 0h3m1 0h1m1 0h3m1 0h1m5 0h1m1 0h1m5 0h1m2 0h2m3 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m1 0h1m4 0h1m1 0h5m1 0h1m1 0h1m2 0h1m2 0h4m1 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m2 0h2m2 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h1m3 0h1m1 0h3m1 0h1m-41 1h1m5 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h6m4 0h1m5 0h1m5 0h1m-41 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-32 1h6m1 0h1m1 0h1m5 0h5m-27 1h1m2 0h5m4 0h2m1 0h4m1 0h1m2 0h2m1 0h1m3 0h2m1 0h5m-39 1h2m4 0h2m1 0h1m2 0h1m4 0h5m1 0h1m2 0h2m2 0h5m2 0h1m1 0h1m-41 1h1m2 0h2m1 0h1m3 0h1m3 0h6m1 0h1m1 0h2m2 0h1m1 0h1m1 0h1m3 0h1m1 0h4m-40 1h1m1 0h2m2 0h2m2 0h1m1 0h2m2 0h1m1 0h2m1 0h2m1 0h3m2 0h4m1 0h3m-32 1h4m1 0h1m1 0h1m6 0h2m1 0h1m4 0h1m5 0h2m3 0h1m-40 1h2m1 0h1m5 0h1m1 0h2m2 0h1m2 0h2m1 0h4m4 0h1m1 0h5m1 0h1m2 0h1m-39 1h1m1 0h3m1 0h3m2 0h1m1 0h3m1 0h2m4 0h5m1 0h1m1 0h3m2 0h1m1 0h1m-40 1h1m1 0h1m3 0h1m1 0h2m1 0h2m2 0h5m1 0h1m1 0h1m5 0h1m2 0h4m-37 1h5m1 0h1m1 0h4m2 0h3m1 0h1m4 0h2m2 0h1m3 0h4m2 0h1m-38 1h1m2 0h1m3 0h1m1 0h1m1 0h2m1 0h9m1 0h1m1 0h4m1 0h5m1 0h1m1 0h2m-37 1h3m2 0h1m1 0h1m3 0h1m3 0h2m3 0h2m1 0h1m3 0h1m2 0h3m1 0h3m-40 1h1m2 0h1m3 0h1m1 0h1m2 0h2m5 0h3m1 0h1m2 0h2m1 0h5m2 0h1m1 0h1m-40 1h2m4 0h2m5 0h2m2 0h1m4 0h1m1 0h2m2 0h1m3 0h1m1 0h2m1 0h1m1 0h1m-33 1h1m1 0h1m1 0h1m1 0h2m1 0h2m2 0h1m2 0h6m1 0h3m1 0h2m1 0h2m1 0h1m-37 1h1m1 0h2m1 0h1m1 0h1m2 0h2m2 0h3m1 0h1m3 0h2m1 0h4m1 0h1m1 0h1m1 0h1m1 0h1m-41 1h3m2 0h1m2 0h2m1 0h1m1 0h1m3 0h1m2 0h4m1 0h2m3 0h1m1 0h2m2 0h2m-38 1h1m1 0h1m1 0h1m1 0h1m2 0h5m2 0h3m1 0h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h2m3 0h1m-37 1h1m1 0h1m3 0h2m1 0h3m2 0h1m1 0h3m1 0h6m2 0h1m1 0h3m1 0h1m2 0h1m-40 1h1m2 0h3m1 0h3m1 0h1m1 0h2m1 0h1m1 0h3m5 0h1m2 0h2m2 0h2m1 0h2m1 0h1m-40 1h2m1 0h2m1 0h1m1 0h3m1 0h1m1 0h1m1 0h3m4 0h1m6 0h3m3 0h1m-36 1h3m1 0h1m3 0h2m3 0h3m1 0h1m1 0h1m4 0h1m1 0h1m1 0h1m1 0h1m1 0h2m4 0h1m-33 1h1m5 0h4m2 0h2m4 0h1m4 0h2m1 0h1m2 0h2m1 0h1m-41 1h2m2 0h5m2 0h2m4 0h2m1 0h6m1 0h1m3 0h3m1 0h2m1 0h1m1 0h1m-39 1h1m1 0h1m2 0h2m4 0h4m1 0h2m2 0h2m1 0h4m1 0h1m1 0h1m1 0h1m1 0h2m1 0h2m-41 1h2m2 0h4m2 0h2m1 0h2m1 0h2m2 0h1m1 0h1m1 0h1m3 0h1m3 0h6m-30 1h1m1 0h1m1 0h1m4 0h1m2 0h2m2 0h1m2 0h2m1 0h1m1 0h1m3 0h1m2 0h2m-41 1h7m1 0h2m1 0h2m1 0h4m4 0h2m3 0h2m1 0h1m1 0h1m1 0h1m1 0h1m1 0h3m-41 1h1m5 0h1m1 0h2m1 0h1m1 0h2m1 0h1m1 0h1m4 0h1m1 0h3m3 0h2m3 0h2m-38 1h1m1 0h3m1 0h1m4 0h1m3 0h3m3 0h2m1 0h5m1 0h7m2 0h1m-40 1h1m1 0h3m1 0h1m6 0h2m1 0h1m3 0h1m2 0h1m3 0h3m5 0h2m2 0h2m-41 1h1m1 0h3m1 0h1m1 0h2m3 0h1m1 0h1m1 0h3m3 0h1m2 0h3m2 0h3m2 0h1m2 0h2m-41 1h1m5 0h1m3 0h1m2 0h3m1 0h1m3 0h1m3 0h4m2 0h2m1 0h1m2 0h1m-38 1h7m4 0h2m2 0h2m2 0h1m1 0h5m2 0h1m3 0h1m1 0h1m1 0h2m2 0h1"/></g></svg></div>
+<div><div class="kick">07 <i></i> TAKE IT WITH YOU</div>
+<h1 class="big">Scan it.<em>Test it yourself.</em></h1>
+<p class="lead">Open the simulator on your phone. No login, no installation, no Power BI licence.</p>
+<a class="launch" href="https://hanikh95-h.github.io/learnupon-growth-simulator/#scene-6">▶ LAUNCH THE LIVE MODEL</a>
+<a class="url" href="https://hanikh95-h.github.io/learnupon-growth-simulator/">hanikh95-h.github.io/learnupon-growth-simulator/</a>
+<p class="src">Projections from stated assumptions, not forecasts or guaranteed results. Independent student analysis prepared for the LearnUpon team; not an official LearnUpon product.</p>
+</div></div></section>
 </div>
+<nav class="nav" aria-label="Scenes"><button id="prev" aria-label="Previous scene">←</button><div class="dots" id="dots"></div><button id="next" aria-label="Next scene">→</button></nav>
+<aside class="notes" id="notes" hidden><h3>PRESENTER NOTES</h3><p><b id="noteTitle"></b></p><p id="noteText"></p><button id="noteClose">Close</button></aside>
 <script>
 /*MODEL*/
 function project(start,nrr,dealM,wins,years,method){
@@ -253,6 +430,42 @@ function nice(x){const p=10**Math.floor(Math.log10(x||1)),m=x/p;return (m<=1?1:m
 const ro=new ResizeObserver(()=>{if(R&&tab!=='Sensitivity')draw()});
 syncInputs();render();
 window.__sim={simulate,get:()=>({s,method,tab,R})};
+}
+</script>
+<script>
+{
+const tr=document.getElementById('track'),sc=[...tr.querySelectorAll('.scene')],dots=document.getElementById('dots');
+dots.innerHTML=sc.map((s,i)=>`<button aria-label="Go to scene ${i+1}"></button>`).join('');
+const db=[...dots.children],prev=document.getElementById('prev'),next=document.getElementById('next');
+let cur=0,timer=null;
+function go(i,smooth=true){i=Math.max(0,Math.min(sc.length-1,i));tr.scrollTo({left:i*tr.clientWidth,behavior:smooth&&!matchMedia('(prefers-reduced-motion: reduce)').matches?'smooth':'auto'})}
+function mark(i){cur=i;db.forEach((b,j)=>{b.setAttribute('aria-current',j===i);b.classList.toggle('done',j<i)});
+ dots.style.setProperty('--p',(sc.length>1?i/(sc.length-1)*100:0)+'%');prev.disabled=i===0;next.disabled=i===sc.length-1;
+ document.getElementById('noteTitle').textContent=`Scene ${i+1} / ${sc.length}: ${sc[i].getAttribute('aria-label').split(': ')[1]}`;
+ document.getElementById('noteText').textContent=sc[i].dataset.note;
+ if(location.hash!=='#scene-'+(i+1))history.replaceState(null,'','#scene-'+(i+1));
+ if(sc[i].querySelector('#chart'))window.dispatchEvent(new Event('resize'))}
+let raf;tr.addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{const i=Math.round(tr.scrollLeft/tr.clientWidth);if(i!==cur)mark(i)})});
+db.forEach((b,i)=>b.onclick=()=>{stop();go(i)});prev.onclick=()=>{stop();go(cur-1)};next.onclick=()=>{stop();go(cur+1)};
+document.addEventListener('keydown',e=>{if(e.target.closest('input'))return;if(e.key==='ArrowRight'||e.key==='PageDown'){stop();go(cur+1)}if(e.key==='ArrowLeft'||e.key==='PageUp'){stop();go(cur-1)}});
+const auto=document.getElementById('auto');
+function stop(){if(timer){clearInterval(timer);timer=null;auto.setAttribute('aria-pressed','false')}}
+auto.onclick=()=>{if(timer)return stop();auto.setAttribute('aria-pressed','true');if(cur>=sc.length-2)go(0);timer=setInterval(()=>{if(cur>=sc.length-2)return stop();go(cur+1)},9000)};
+const notes=document.getElementById('notes'),nb=document.getElementById('notesBtn');
+nb.onclick=()=>{notes.hidden=!notes.hidden;nb.setAttribute('aria-pressed',!notes.hidden)};document.getElementById('noteClose').onclick=()=>{notes.hidden=true;nb.setAttribute('aria-pressed','false')};
+const fs=document.getElementById('fs');fs.onclick=async()=>{try{document.fullscreenElement?await document.exitFullscreen():await document.documentElement.requestFullscreen()}catch(e){fs.textContent='Full screen unavailable'}};
+document.addEventListener('fullscreenchange',()=>fs.setAttribute('aria-pressed',!!document.fullscreenElement));
+new ResizeObserver(()=>{tr.scrollLeft=cur*tr.clientWidth}).observe(tr);
+function fromHash(){const m=/^#scene-(\d+)$/.exec(location.hash);return m?+m[1]-1:0}
+window.addEventListener('hashchange',()=>go(fromHash()));
+const start=fromHash();mark(start);requestAnimationFrame(()=>go(start,false));
+// scene 3: one dot per planned customer
+{const svg=document.getElementById('dotsArt');let o='';for(let i=0;i<225;i++){const c=i%15,r=Math.floor(i/15);o+=`<circle cx="${80+c*31}" cy="${40+r*22}" r="8" fill="${i<192?'#FFB547':'#8B97FF'}"/>`}
+ o+=`<text x="300" y="400" fill="#D4DCF2" font-size="18" font-weight="700" text-anchor="middle">225 planned a year · amber = 192 needed (simulator)</text>`;svg.innerHTML=o}
+// scene 4: lever bars from the validated model
+{const S=(o)=>{const a={start:50,nrr:110,deal:30000,wins:225,target:100,year:2030,...o};return simulate(a.start,a.nrr,a.deal,a.wins,a.target,a.year,'Simulator').projected_end};
+ const rows=[['NRR 105%',S({nrr:105}),'#FF6B6B'],['Report baseline',S({}),'#5A6A99'],['NRR 112%',S({nrr:112}),'#34D399'],['Deal $40,000',S({deal:40000}),'#2DD4EF'],['400 customers / yr',S({wins:400}),'#FFB547']];
+ const mx=140;document.getElementById('levers').innerHTML=rows.map(([l,v,c])=>`<span>${l}</span><div class="lane" style="--t:${100/mx*100}%"><div class="b" style="--c:${c};width:${v/mx*100}%">$${v.toFixed(1)}m</div></div>`).join('')}
 }
 </script>
 </body>
